@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUE-LIKE</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#101018;
+color:white;
+}
+header{
+background:#191927;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+color:#ffca55;
+font-size:25px;
+font-weight:bold;
+}
+nav{
+display:flex;
+justify-content:space-around;
+padding:15px;
+background:#202033;
+}
+nav a{color:white;text-decoration:none}
+.container{
+max-width:500px;
+margin:auto;
+padding:15px;
+}
+.card{
+background:#202033;
+padding:18px;
+border-radius:15px;
+margin:18px 0;
+}
+button{
+background:#ffca55;
+color:#111;
+border:0;
+padding:12px 20px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+}
+input{
+width:100%;
+padding:13px;
+margin:8px 0;
+border:0;
+border-radius:8px;
+}
+.post{
+background:#292941;
+padding:15px;
+border-radius:12px;
+margin-top:15px;
+}
+footer{
+text-align:center;
+padding:25px;
+color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">TRUE-LIKE ★</div>
+<div>🌐</div>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#login">Login</a>
+<a href="#profile">Profile</a>
+<a href="#posts">Posts</a>
+</nav>
+
+<div class="container">
+
+<section id="home" class="card">
+<h1>Welcome to TRUE-LIKE</h1>
+<p>Your world. Your friends. Your social network.</p>
+<button onclick="document.getElementById('login').scrollIntoView()">
+Get Started
+</button>
+</section>
+
+<section id="login" class="card">
+<h2>Login / Signup</h2>
+<input id="username" placeholder="Enter your username">
+<input id="password" type="password" placeholder="Enter password">
+<button onclick="login()">Login</button>
+<p id="message"></p>
+</section>
+
+<section id="profile" class="card">
+<h2>My Profile</h2>
+<h3 id="profileName">Welcome User</h3>
+<p>Welcome to TRUE-LIKE community!</p>
+</section>
+
+<section id="posts" class="card">
+<h2>Create a Post</h2>
+<input id="postText" placeholder="What's on your mind?">
+<button onclick="createPost()">Share Post</button>
+<div id="postList"></div>
+</section>
+
+</div>
+
+<footer>
+© 2026 TRUE-LIKE | All Rights Reserved
+</footer>
+
+<script>
+function login(){
+let name=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+if(name.trim()==="" || pass.trim()===""){
+document.getElementById("message").innerText="Enter username and password";
+return;
+}
+document.getElementById("profileName").innerText=name;
+document.getElementById("message").innerText="Demo login successful!";
+}
+
+function createPost(){
+let text=document.getElementById("postText").value;
+if(text.trim()==="")return;
+let post=document.createElement("div");
+post.className="post";
+post.innerHTML="<h3>TRUE-LIKE User</h3>";
+let p=document.createElement("p");
+p.textContent=text;
+post.appendChild(p);
+let btn=document.createElement("button");
+btn.innerText="♡ Like 0";
+let count=0;
+btn.onclick=function(){
+count++;
+btn.innerText="♥ Like "+count;
+};
+post.appendChild(btn);
+document.getElementById("postList").prepend(post);
+document.getElementById("postText").value="";
+}
+</script>
+
+</body>
+</html>
